@@ -648,6 +648,7 @@ function record(credit) {
   state.stats[state.topic] = { ok: s.ok + (credit ? 1 : 0), done: s.done + 1 };
   state.streak = credit ? state.streak + 1 : 0;
   save(); renderTopics(); renderTally(); renderRule();
+  if (window.Gamify) Gamify.report({ task: cur.unk, correct: !!credit });
 }
 function showAnswer() { $('answer').innerHTML = '<b>Válasz:</b> ' + sayAnswer(cur); $('answer').hidden = false; }
 
@@ -655,6 +656,7 @@ function showAnswer() { $('answer').innerHTML = '<b>Válasz:</b> ' + sayAnswer(c
 function newTask() {
   cur = makeTask(state.topic, state.level, prevKey);
   prevKey = cur.key;
+  if (window.Gamify) Gamify.newTask();
   ui = { finished: false, hintShown: false, tableDone: false, errors: 0, attempts: 0, ok: {} };
   $('qKind').textContent = TOPICS.find(x => x.id === state.topic).kind + (cur.change ? ' · változás' : '');
   $('story').innerHTML = cur.key.replace(/(<b>[^<]*<\/b>-[a-záéíóöőúüű]+)/g, '<span class="nw">$1</span>');
@@ -938,4 +940,6 @@ $('bReset').addEventListener('click', () => {
 
 load(); renderTopics(); renderOpts(); renderTally(); newTask();
 </script>
+<script src="https://webfelgen.hu/static/gamify.js"></script>
+<script>if (window.Gamify) Gamify.init({ topic: 'aranypar' });</script>
 </body></html>
